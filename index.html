@@ -52,17 +52,20 @@ td.k{width:24%;background:var(--soft);font-weight:600;font-size:12.5px}
 td.k small{display:block;font-weight:400;color:var(--mute);font-size:11px}
 .ck{display:grid;grid-template-columns:28px 1fr 110px 1.2fr;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}
 .ck b{color:var(--ac);text-align:center}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px}.imgs figure{margin:0;position:relative;border:1px solid var(--line);padding:3px;break-inside:avoid}.imgs img{width:100%;height:auto;max-height:260px;object-fit:contain;display:block}.imgs p{color:var(--mute);margin:0}.rm{position:absolute;top:5px;right:5px;padding:2px 8px;background:#c0392b;color:#fff;border:none}
+.ck.sc{grid-template-columns:28px 1fr 96px 84px 1.1fr}.ck.hd{border-bottom:2px solid var(--line);font-size:11px;font-weight:600;color:var(--mute)}
+.score{border:2px solid var(--ac);border-radius:4px;padding:10px 14px;margin-top:10px;text-align:center;font-size:14px;break-inside:avoid}.score b{font-size:24px;color:var(--ac)}
 .ck small{display:block;color:var(--mute);font-size:11px}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
 .sign div{border-top:1px solid var(--ink);padding-top:3px;font-size:12px}
 .sign input{border:none;background:transparent;padding:2px 0;margin-bottom:26px}
 .foot{text-align:center;color:var(--mute);font-size:11px;margin-top:14px}
-@media (max-width:720px){.sign{grid-template-columns:1fr}.ck{grid-template-columns:24px 1fr 90px}.ck input{grid-column:2/-1}
+@media (max-width:720px){.sign{grid-template-columns:1fr}.ck{grid-template-columns:24px 1fr 90px}.ck input{grid-column:2/-1}.ck.sc{grid-template-columns:24px 1fr 80px 66px}.ck.hd{display:none}
  table.st,table.st tbody,table.st tr,table.st td,table.st th{display:block;width:100%}table.st thead{display:none}td.k{width:100%}}
 @page{size:letter portrait;margin:9mm}
 @media print{
  :root{--bg:#fff;--paper:#fff;--ink:#000;--mute:#444;--line:#888;--soft:#eceff4;--field:#fff;padding:0}
- .bar,.hint,.pvbar{display:none}body{background:#fff;font-size:11px}
+ .bar,.hint,.pvbar,.ui-only{display:none}body{background:#fff;font-size:11px}
  .sheet{border:none;margin:0;padding:0;max-width:none}
  input,textarea,select{border:none;border-bottom:1px solid #bbb;border-radius:0;padding:2px 3px;appearance:none;-webkit-appearance:none}
  h2,th,td.k{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -96,8 +99,8 @@ poy:{n:'POY',ac:'#12355b',ti:'REPORTE DE CIERRE Y ENTREGA DE TURNO',su:'ÁREA PO
  {t:'lines',g:[['Línea A','A',5],['Línea B','B',5],['Línea C','C',4]],c:['Efic. %','Operador']},
  {h:'2. ESTADO OPERATIVO POR LÍNEA (SIN REPETIR EN BITÁCORA)',t:'matrix',c:['Línea A','Línea B','Línea C'],r:[['Próximos cambios de tubos','Posición, lote y hora estimada','cam'],['Arranques, paros o cambios de Spec','Pendientes de ejecutar o en curso','arr'],['Líneas o posiciones en paro','Indicar cuáles están en paro por problemas (técnicos, suministros, manto)','par']]},
  {h:'3. BITÁCORA CONDENSADA POR ETAPA DEL PROCESO',t:'matrix',c:['Eventos ocurridos, actividades pendientes y estado de limpieza'],r:[['Cristalizado, Secado y Extrusores','Novedades de proceso y limpieza','cri'],['Spinpacks','Pirólisis, inspecciones y limpieza','spi'],['Enfriamiento','Mantenimiento, wippings pendientes, tanques de aceite y preparación de arranque','enf'],['Embobinado','Cortes, tensiones, color de tubos compartido','emb'],['Calidad y Laboratorio','Producto retenido, loop, posiciones que están saliendo mal en calidad y muestras','cal']]},
- {h:'4. LOGÍSTICA DE INSUMOS Y SEGUIMIENTOS ESPECIALES',t:'matrix',c:['Detalle'],r:[['Inventario de carritos, aceite, chip y tubos','Incluye insumos por requerir en turno','inv'],['Solicitudes de mejora / otros','','mej']]}]},
-dty:{n:'DTY',ac:'#c4510e',ti:'ENTREGA DE TURNO DTY',su:'Producción · RG-PD-31 · v0',secs:[
+ {h:'4. LOGÍSTICA DE INSUMOS Y SEGUIMIENTOS ESPECIALES',t:'matrix',c:['Detalle'],r:[['Inventario de carritos, aceite, chip y tubos','Incluye insumos por requerir en turno','inv'],['Entrega de radios y llaves','Radios y llaves entregados al turno entrante','rad'],['Solicitudes de mejora / otros','','mej']]}]},
+dty:{n:'DTY',rol:'Jefe de Turno',ac:'#c4510e',ti:'ENTREGA DE TURNO DTY',su:'Producción · RG-PD-31 · v0',secs:[
  {h:'1. DATOS GENERALES',...GEN([1,2,3,4])},
  {h:'2. INDICADORES DEL TURNO',t:'fields',f:[['ef','Eficiencia de planta % (meta > 90%)','n'],['kg','Kg producidos (meta 25,000)','n'],['enhT','Total enhebradas (E+F+G)','c']]},
  {t:'lines',g:[['Línea E','E',1],['Línea F','F',1],['Línea G','G',1]],c:['Eficiencia %','Enhebradas']},
@@ -107,9 +110,9 @@ dty:{n:'DTY',ac:'#c4510e',ti:'ENTREGA DE TURNO DTY',su:'Producción · RG-PD-31 
  {h:'6. SEGUIMIENTO DE PENDIENTES Y PUNTOS ESPECIALES',t:'table',c:['Hallazgo / pendiente','Acción o acuerdo','Responsable','Fecha compromiso','Estado'],n:5},
  {h:'7. MENSAJE Y OBSERVACIONES GENERALES',t:'text',k:'msg'}]},
 twi:{n:'Twisting',ac:'#7b4a1e',ti:'ENTREGA DE TURNO EN TWISTING',su:'Puntos a reportar',secs:[GEN(),
- {h:'PUNTOS A REPORTAR',t:'check',o:OK,num:1,r:chk(tw,'tw')},OBS]},
+ {h:'PUNTOS A REPORTAR',t:'check',o:OK,num:1,sc:1,r:chk(tw,'tw')},OBS,{h:'IMÁGENES / EVIDENCIAS',t:'imgs'},{h:'PUNTUACIÓN FINAL',t:'score',p:'tw',n:16}]},
 emp:{n:'Empaque',ac:'#7b4a1e',ti:'ENTREGA DE TURNO EN EMPAQUE',su:'Puntos a reportar',secs:[GEN(),
- {h:'PUNTOS A REPORTAR',t:'check',o:OK,num:1,r:chk(em,'em')},OBS]}
+ {h:'PUNTOS A REPORTAR',t:'check',o:OK,num:1,sc:1,r:chk(em,'em')},OBS,{h:'IMÁGENES / EVIDENCIAS',t:'imgs'},{h:'PUNTUACIÓN FINAL',t:'score',p:'em',n:16}]}
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -124,14 +127,19 @@ function sec(s){
  if(s.t==='lines')o+='<div class="lines">'+s.g.map(([ti,p,n])=>{const cols='grid-template-columns:'+(n>1?'34px ':'')+'80px 1fr';let r='<div><h4>'+ti+'</h4><div class="lr" style="'+cols+'">'+(n>1?'<span></span>':'')+'<small>'+s.c[0]+'</small><small>'+s.c[1]+'</small></div>';
   for(let i=1;i<=n;i++){const k='ln'+p+(n>1?i:'');r+='<div class="lr" style="'+cols+'">'+(n>1?'<b>'+p+i+'</b>':'')+inp(k+'a','n')+inp(k+'b','t')+'</div>';}return r+'</div>';}).join('')+'</div>';
  if(s.t==='matrix')o+='<table class="st"><thead><tr><th>Concepto</th>'+s.c.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+s.r.map(([a,b,k])=>'<tr><td class="k">'+a+(b?'<small>'+b+'</small>':'')+'</td>'+s.c.map((_,i)=>'<td>'+inp(k+'_'+i,'a')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
- if(s.t==='check')o+=s.r.map(([k,a,b],i)=>'<div class="ck"><b>'+(s.num?i+1:'')+'</b><div>'+a+(b?'<small>'+b+'</small>':'')+'</div>'+inp(k+'_v','s',s.o)+inp(k+'_o','t')+'</div>').join('').replace(/<input data-k="([^"]+_o)"/g,'<input placeholder="Observaciones / cantidad" data-k="$1"');
+ if(s.t==='check'&&s.sc)o+='<div class="ck sc hd"><b></b><span>Punto</span><span>Estado</span><span>Puntuación</span><span>Observaciones</span></div>';
+ if(s.t==='score')o+='<div class="score" data-p="'+s.p+'" data-n="'+s.n+'"></div>';
+ if(s.t==='check')o+=s.r.map(([k,a,b],i)=>'<div class="ck'+(s.sc?' sc':'')+'"><b>'+(s.num?i+1:'')+'</b><div>'+a+(b?'<small>'+b+'</small>':'')+'</div>'+inp(k+'_v','s',s.o)+(s.sc?inp(k+'_s','s',[1,2,3,4,5,6,7,8,9,10]):'')+inp(k+'_o','t')+'</div>').join('').replace(/<input data-k="([^"]+_o)"/g,'<input placeholder="Observaciones / cantidad" data-k="$1"');
  if(s.t==='table'){let r='';for(let i=0;i<s.n;i++)r+='<tr>'+s.c.map((c,j)=>'<td>'+inp('tb'+i+'_'+j,j<2?'a':/Fecha/.test(c)?'d':'t')+'</td>').join('')+'</tr>';o+='<table class="st"><thead><tr>'+s.c.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+r+'</tbody></table>';}
  if(s.t==='text')o+=inp(s.k,'a');
+ if(s.t==='imgs')o+='<div class="ui-only"><input type="file" id="imgin" accept="image/*" multiple> <small id="imsg">Máximo 12 imágenes.</small></div><div class="imgs" id="imgs"></div>';
  return o;
 }
 const grow=e=>{if(e.tagName==='TEXTAREA'){e.style.height='auto';e.style.height=e.scrollHeight+2+'px';}};
 const els=()=>[...document.querySelectorAll('[data-k]')];
-function calc(){if(cur!=='dty')return;const t=['E','F','G'].reduce((a,l)=>a+(parseFloat((vals['ln'+l+'b']||'').replace(/,/g,''))||0),0);vals.enhT=t?String(t):'';const e=$('[data-k="enhT"]');if(e)e.value=vals.enhT;}
+function score(){const el=document.querySelector('.score');if(!el)return;const p=el.dataset.p,n=+el.dataset.n;let sum=0,c=0;for(let i=0;i<n;i++){const v=parseInt(vals[p+i+'_s']);if(v>=1&&v<=10){sum+=v;c++;}}
+ el.innerHTML=c?'Puntuación final: <b>'+(Math.round(sum/(c*10)*1000)/10)+'%</b><br>'+sum+' de '+(c*10)+' puntos posibles · '+c+' de '+n+' puntos calificados':'Puntuación final: <b>—</b><br>Aun no hay puntuaciones (1 a 10) capturadas';}
+function calc(){score();if(cur!=='dty')return;const t=['E','F','G'].reduce((a,l)=>a+(parseFloat((vals['ln'+l+'b']||'').replace(/,/g,''))||0),0);vals.enhT=t?String(t):'';const e=$('[data-k="enhT"]');if(e)e.value=vals.enhT;}
 function save(){try{localStorage.setItem(LS(),JSON.stringify(vals));}catch(x){}}
 function render(){
  const d=D[cur];
@@ -141,9 +149,9 @@ function render(){
  $('#sheet').style.setProperty('--ac',d.ac);
  document.documentElement.style.setProperty('--ac',d.ac);
  $('#sheet').innerHTML='<div class="top"><div><b>UTEXA</b><small>UNITED TEXTILES OF AMERICA</small></div><h1>'+d.ti+'<em>'+(d.su.indexOf('ÁREA')===0?d.su:'')+'</em>'+(d.su.indexOf('ÁREA')===0?'':'<span>'+d.su+'</span>')+'</h1></div>'+d.secs.map(sec).join('')
-  +'<div class="sign"><div><input data-k="firmaS" placeholder="Nombre"><span>Firma Supervisor Saliente</span></div><div><input data-k="firmaE" placeholder="Nombre"><span>Firma Supervisor Entrante</span></div></div><div class="foot">UTEXA — Formato Estándar de Entrega de Turno ('+d.n+')</div>';
+  +'<div class="sign"><div><input data-k="firmaS" placeholder="Nombre"><span>Firma '+(d.rol||'Supervisor')+' Saliente</span></div><div><input data-k="firmaE" placeholder="Nombre"><span>Firma '+(d.rol||'Supervisor')+' Entrante</span></div></div><div class="foot">UTEXA — Formato Estándar de Entrega de Turno ('+d.n+')</div>';
  els().forEach(e=>{if(vals[e.dataset.k]!=null)e.value=vals[e.dataset.k];});
- calc();els().forEach(grow);
+ calc();els().forEach(grow);loadImgs();showImgs();
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.d===cur?'page':'false'));
  document.title='Entrega de turno '+d.n+' – UTEXA';
 }
@@ -151,12 +159,19 @@ $('#tabs').innerHTML=Object.entries(D).map(([k,v])=>'<button class="tab" data-d=
 $('#tabs').onclick=e=>{const k=e.target.dataset.d;if(k&&k!==cur)go(k);};
 function go(k){cur=k;try{history.replaceState(null,'','#'+k);}catch(x){}render();window.scrollTo(0,0);}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;vals[k]=e.target.value;grow(e.target);calc();save();});
+let imgs=[];const IK=()=>'utexa_img_'+cur;
+function loadImgs(){try{imgs=JSON.parse(localStorage.getItem(IK())||'[]')||[];}catch(x){imgs=[];}}
+function saveImgs(){try{localStorage.setItem(IK(),JSON.stringify(imgs));}catch(x){const m=$('#imsg');if(m)m.textContent='Las imágenes no caben en la memoria del navegador: saldrán en el PDF si lo generas ahora, pero no se guardarán al cerrar.';}}
+function showImgs(){const g=$('#imgs');if(!g)return;g.innerHTML=imgs.length?imgs.map((u,i)=>'<figure><img src="'+u+'" alt="Imagen '+(i+1)+'"><button class="ui-only rm" data-i="'+i+'">✕</button></figure>').join(''):'<p>Sin imágenes adjuntas.</p>';}
+function shrink(f){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',0.75));};im.onerror=()=>r(null);im.src=fr.result;};fr.onerror=()=>r(null);fr.readAsDataURL(f);});}
+document.addEventListener('change',async e=>{if(e.target.id!=='imgin')return;const fs=[...e.target.files];e.target.value='';for(const f of fs){if(imgs.length>=12)break;const u=await shrink(f);if(u)imgs.push(u);}showImgs();saveImgs();});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rm');if(b){imgs.splice(+b.dataset.i,1);showImgs();saveImgs();}});
 window.addEventListener('beforeprint',()=>els().forEach(grow));
 window.addEventListener('resize',()=>els().forEach(grow));
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(D[h]&&h!==cur)go(h);});
 let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(x=>{dl=x;}).catch(()=>{});}catch(x){}
 function snap(){const c=$('#sheet').cloneNode(true);c.querySelectorAll('[data-k]').forEach(e=>{const v=vals[e.dataset.k]||'';if(e.tagName==='TEXTAREA')e.textContent=v;else if(e.tagName==='SELECT')[...e.options].forEach(o=>{if(o.value===v)o.setAttribute('selected','');});else e.setAttribute('value',v);});return c.outerHTML;}
-function stat(){const c=$('#sheet').cloneNode(true);c.querySelectorAll('[data-k]').forEach(e=>{let v=vals[e.dataset.k]||'';if(e.type==='date'&&v){const p=v.split('-');if(p.length===3)v=p[2]+'/'+p[1]+'/'+p[0];}const x=document.createElement('div');x.className='pv';x.textContent=v;e.replaceWith(x);});return c;}
+function stat(){const c=$('#sheet').cloneNode(true);c.querySelectorAll('[data-k]').forEach(e=>{let v=vals[e.dataset.k]||'';if(e.type==='date'&&v){const p=v.split('-');if(p.length===3)v=p[2]+'/'+p[1]+'/'+p[0];}const x=document.createElement('div');x.className='pv';x.textContent=v;e.replaceWith(x);});c.querySelectorAll('.ui-only').forEach(e=>e.remove());return c;}
 function snap2(){const c=stat();c.classList.add('preview');return c.outerHTML;}
 function preview(){const c=stat(),s=$('#sheet');s.innerHTML=c.innerHTML;s.classList.add('preview');$('#pvbar').hidden=false;$('#pmsg').hidden=true;window.scrollTo(0,0);}
 async function download(){
@@ -191,7 +206,7 @@ function downloadHtml(){
 $('#pdf').onclick=preview;$('#dlb').onclick=download;$('#bk').onclick=()=>render();
 const b=$('#clr');let armed=false;
 b.onclick=()=>{if(!armed){armed=true;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{armed=false;b.textContent='Limpiar este formato';},3500);return;}
- armed=false;b.textContent='Limpiar este formato';try{localStorage.removeItem(LS());}catch(x){}render();};
+ armed=false;b.textContent='Limpiar este formato';try{localStorage.removeItem(LS());localStorage.removeItem(IK());}catch(x){}render();};
 cur=D[location.hash.slice(1)]?location.hash.slice(1):'poy';render();
 </script>
 </body>
